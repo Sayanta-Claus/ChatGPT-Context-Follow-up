@@ -47,40 +47,39 @@ document.addEventListener("mouseup", e => {
     if (!ui) {
       ui = document.createElement("div");
       ui.id = "ce-ui";
-      
+
       const head = document.createElement("div"); head.id = "ce-header";
       const titleSpan = document.createElement("span"); titleSpan.id = "ce-title"; titleSpan.textContent = "✨ Follow-up";
       const cls = document.createElement("button"); cls.id = "ce-close"; cls.textContent = "✕";
       head.appendChild(titleSpan); head.appendChild(cls);
-      
+
       const bdy = document.createElement("div"); bdy.id = "ce-body";
       const inp = document.createElement("textarea"); inp.id = "ce-in"; inp.placeholder = "Ask a follow-up...";
-      
+
       const snd = document.createElement("button"); snd.id = "ce-send";
       const snds = document.createElement("span"); snds.textContent = "Send";
       snd.appendChild(snds);
-      const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-      svg.setAttribute("width","14"); svg.setAttribute("height","14"); svg.setAttribute("viewBox","0 0 24 24");
-      svg.setAttribute("fill","none"); svg.setAttribute("stroke","currentColor"); svg.setAttribute("stroke-width","2");
-      const path = document.createElementNS("http://www.w3.org/2000/svg","path");
-      path.setAttribute("d","M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z");
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("width", "14"); svg.setAttribute("height", "14"); svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "2");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z");
       svg.appendChild(path); snd.appendChild(svg);
-      
+
       const outw = document.createElement("div"); outw.id = "ce-outWrapper";
       const out = document.createElement("div"); out.id = "ce-out";
       outw.appendChild(out); bdy.append(inp, snd, outw);
       ui.append(head, bdy);
-      
+
       document.body.appendChild(ui);
       document.getElementById("ce-close").onclick = hide;
       document.getElementById("ce-send").onclick = send;
     }
 
     let rect = s.getRangeAt(0).getBoundingClientRect();
-    let computedWidth = 400; // estimated width
+    let computedWidth = 400;
     let leftPos = rect.right + 20;
 
-    // Flip to left side if too close to right edge
     if (leftPos + computedWidth > window.innerWidth) {
       leftPos = Math.max(10, rect.left - computedWidth - 20);
     }
@@ -92,7 +91,7 @@ document.addEventListener("mouseup", e => {
     document.getElementById("ce-out").textContent = "";
     document.getElementById("ce-in").value = "";
   } else if (ui && ui.style.display === "flex") {
-    // Clicked outside, no new text highlighted -> Minimize into tray!
+
     ui.classList.add("ce-minimized");
     cancelAnimationFrame(ancFrame);
   }
@@ -109,7 +108,7 @@ function send() {
     let inpEl = document.getElementById("ce-in");
     let outEl = document.getElementById("ce-out");
     if (!inpEl || !outEl) return;
-    
+
     let i = inpEl.value; if (!i) return;
     let p = `Regarding: "${curText}"\n\n${i}`, box = document.querySelector("#prompt-textarea");
     if (!box) return;
@@ -134,7 +133,7 @@ function send() {
         let btn = document.querySelector('button[data-testid="send-button"]');
         if (!btn) return;
         btn.click();
-        
+
         let mainEl = document.querySelector("main");
         sTarget = mainEl?.parentElement || document.documentElement;
         sPos = sTarget.scrollTop;
@@ -156,7 +155,7 @@ function send() {
           }
         });
         obs.observe(mainEl || document.body, { childList: !0, subtree: !0, characterData: !0 });
-      } catch (err) {}
+      } catch (err) { }
     }, 100);
-  } catch (err) {}
+  } catch (err) { }
 }
